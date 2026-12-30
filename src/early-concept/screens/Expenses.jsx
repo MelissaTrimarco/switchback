@@ -7,7 +7,7 @@ export default function Expenses({ onTabChange }) {
 
         {/* Header */}
         <div style={{ padding: '6px 24px 14px' }}>
-          <div className="eyebrow">Bryce Canyon · 4 days</div>
+          <div className="eyebrow">Harrow Falls · 4 days</div>
           <div className="display" style={{ fontSize: 30, marginTop: 4 }}>
             The <span className="editorial" style={{ color: 'var(--raspberry)' }}>tab.</span>
           </div>
@@ -93,9 +93,9 @@ export default function Expenses({ onTabChange }) {
         </div>
         <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {[
-            { name: 'Centro Wood-fired',      cat: 'Food',      who: 'Sara',  idx: 1, amt: '$84.20',  tag: 'fork',  col: '#F5375C', date: 'May 14' },
-            { name: 'Bryce Canyon Pines · 2', cat: 'Lodging',   who: 'Mira',  idx: 2, amt: '$612.50', tag: 'bed',   col: '#1184CE', date: 'May 14' },
-            { name: 'Bryce Brews · 5 pours',  cat: 'Drinks',    who: 'Jess',  idx: 0, amt: '$48.75',  tag: 'beer',  col: '#901DF5', date: 'May 15' },
+            { name: 'Millstone Pizza',      cat: 'Food',      who: 'Mira',  idx: 2, amt: '$84.20',  tag: 'fork',  col: '#F5375C', date: 'May 14' },
+            { name: 'Alder Ridge Lodge · 2', cat: 'Lodging',   who: 'Sara',  idx: 1, amt: '$612.50', tag: 'bed',   col: '#1184CE', date: 'May 14' },
+            { name: 'Fen Station Taproom · 5 pours',  cat: 'Drinks',    who: 'Jess',  idx: 0, amt: '$48.75',  tag: 'beer',  col: '#901DF5', date: 'May 15' },
             { name: 'Gas — SAG van',           cat: 'Transport', who: 'Tara',  idx: 4, amt: '$72.40',  tag: 'truck', col: '#A8D87A', date: 'May 15' },
           ].map((e, i) => {
             const I = Icon[e.tag];
