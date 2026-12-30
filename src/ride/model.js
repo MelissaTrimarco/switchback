@@ -107,7 +107,7 @@ export function riderCopy(r) {
     };
   }
   return {
-    title: `Tara will meet you at ${place}`,
+    title: `Tara meets you at ${place}`,
     number: miles(r.riderLeft), unit: 'to go',
     detail: `${plural(r.riderMinutesLeft, 'minute')}${r.wetAhead ? ', wet gravel at mile 17' : ''}`,
     note: r.vanThere

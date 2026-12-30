@@ -2,12 +2,13 @@ import { driverCopy, groups, miles, nextTurn, organizerCopy, plural, riderCopy, 
 import TrailScene from './TrailScene';
 import RoadMap from './RoadMap';
 import Steady from './Steady';
+import { useSize } from './hooks';
 
 function AppHeader() {
   return (
     <div className="app-header">
       <p className="brand">Switchback</p>
-      <p>Locations shared until 4:00 PM</p>
+      <p>Locations shared until 4:00&nbsp;PM</p>
     </div>
   );
 }
@@ -29,6 +30,7 @@ function TripStrip() {
 
 export function Organizer({ ride, drawn, message, onCall, onMessage }) {
   const { title, text } = organizerCopy(ride);
+  const [pan, { width: visible }] = useSize(window.innerWidth);
   return (
     <div className="view organizer">
       <div className="sky">
@@ -53,7 +55,7 @@ export function Organizer({ ride, drawn, message, onCall, onMessage }) {
           </div>
         </div>
       </div>
-      <div className="pan" tabIndex="0" role="group" aria-label="Trail drawing, scrolls sideways on small screens"><TrailScene ride={drawn} /></div>
+      <div className="pan" ref={pan} tabIndex="0" role="group" aria-label="Trail drawing, scrolls sideways on small screens"><TrailScene ride={drawn} visible={visible} /></div>
       <div className="ground crew">
         {groups(ride).map((g) => (
           <section key={g.name}>
@@ -152,7 +154,7 @@ export function Directions({ ride, drawn, message, onCall }) {
             <>
               <TurnIcon name={turn.icon} />
               <div>
-                <h1 tabIndex="-1">{turn.text}</h1>
+                <h1 tabIndex="-1"><Steady fits={turns.map((t) => t.text)}>{turn.text}</Steady></h1>
                 <p className="distance"><span className="number">{miles(turn.away)}</span> <strong className="unit">miles</strong></p>
               </div>
             </>

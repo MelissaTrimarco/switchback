@@ -95,27 +95,27 @@ const Land = memo(function Land({ view }) {
   );
 });
 
-/** Where a sign's board goes: above the heads of riders passing behind it. */
-function signBox({ x, y, size, width, from, perMile }, { mile, name, detail, big, text, beside }) {
+/** Where a sign's board goes: above the heads of riders passing behind it, and inside the part on screen. */
+function signBox({ x, y, size, from, perMile }, { mile, name, detail, big, text, beside, edge }) {
   const nameSize = text * (big ? 1.5 : 1.06);
   const w = Math.max(name.length * nameSize * .56, detail.length * text * .53) + text * 1.7;
   const h = nameSize + text + text * 1.25;
   // "beside" puts it past the meeting point, so it can't hide riders who are nearly there.
-  const cx = Math.min(width - w / 2 - 8, Math.max(w / 2 + 8, beside ? x(mile) + w / 2 + 2 : x(mile)));
+  const cx = Math.min(edge - w / 2 - 8, Math.max(w / 2 + 8, beside ? x(mile) + w / 2 + 2 : x(mile)));
   let bottom = y(mile) - (big ? 84 : 76) * size;
-  for (let px = cx - w / 2 - 10; px <= x(mile); px += 6) bottom = Math.min(bottom, y(from + px / perMile) - 80 * size);
-  bottom = Math.max(bottom, h + 6);
-  return { cx, w, h, bottom, top: bottom - h, nameSize, text, name, detail, big };
+  for (let px = cx - w / 2 - 34 * size; px <= x(mile); px += 6) bottom = Math.min(bottom, y(from + px / perMile) - 88 * size);
+  // One post, just past the meeting point so riders stop in front of it.
+  const post = Math.min(cx + w * .38, Math.max(cx - w * .38, x(mile) + 8 * size));
+  return { cx, w, h, bottom, top: bottom - h, post, nameSize, text, name, detail, big };
 }
 
 function Sign({ view, box }) {
   const { y, size, from, perMile } = view;
-  const { cx, w, h, top, bottom, nameSize, text, name, detail, big } = box;
+  const { cx, w, h, top, bottom, post, nameSize, text, name, detail, big } = box;
   const fg = big ? 'var(--ink)' : 'var(--on-stop)';
-  const post = (px) => `M${px} ${y(from + px / perMile)} V${bottom}`;
   return (
     <g>
-      <path d={`${post(cx - w * .3)} ${post(cx + w * .3)}`} stroke="var(--ink)" strokeWidth={5 * size} />
+      <path d={`M${post} ${y(from + post / perMile)} V${bottom}`} stroke="var(--ink)" strokeWidth={6 * size} />
       <rect x={cx - w / 2} y={top} width={w} height={h} rx="6" fill={big ? 'var(--white)' : 'var(--stop)'} stroke="var(--ink)" strokeWidth="3" />
       <text x={cx} y={top + text * .5 + nameSize * .86} textAnchor="middle" fontSize={nameSize} fontWeight="700" fill={fg}>{name}</text>
       <text x={cx} y={top + h - text * .62} textAnchor="middle" fontSize={text} fontWeight="500" fill={fg}>{detail}</text>
@@ -166,7 +166,7 @@ function describe(ride) {
 }
 
 /** The ride drawn as a landscape: riders on the trail, the van on the road below. */
-export default function TrailScene({ ride, focus = 'all' }) {
+export default function TrailScene({ ride, focus = 'all', visible = Infinity }) {
   const [ref, { width: shown }] = useSize(typeof window === 'undefined' ? 1440 : window.innerWidth);
   const close = focus !== 'all' && shown < 860;
   // The van needs a wider window when it is going all the way to Quarry Gate.
@@ -175,27 +175,29 @@ export default function TrailScene({ ride, focus = 'all' }) {
   // Labels follow the reader's own text size, up to a point.
   const rem = Math.min(22, Math.max(16, parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
 
-  const { view, zoom } = useMemo(() => {
-    if (close) {
-      const rider = focus === 'rider';
-      const from = rider ? 14.55 : gate ? 13.7 : 16.6;
-      const span = rider ? 4.05 : gate ? 9.4 : 6.2;
-      const room = (rem - 16) * 4; // taller signs need more sky
-      return {
-        zoom: 1,
-        view: makeView({ width: shown, height: 290 + room, from, perMile: shown / span, base: (rider ? 238 : 208) + room, rise: rider ? 126 : 88, size: rider ? .95 : .86, dip: rider ? 62 : 66 }),
-      };
-    }
-    const z = Math.min(1.25, Math.max(.72, shown / 1440));
-    const width = shown / z;
-    return { zoom: z, view: makeView({ width, height: 402, from: 13.9, perMile: width / 11.52, base: 330, rise: 190, size: 1.06, dip: 112 }) };
-  }, [close, focus, gate, shown, rem]);
+  const { plan, pickedUp, pickupMinute } = ride;
+  const { view, zoom, text, meetSign } = useMemo(() => {
+    const rider = focus === 'rider';
+    const z = close ? 1 : Math.min(1.25, Math.max(.72, shown / 1440));
+    const w = shown / z;
+    const size = rem / Math.min(1, z);
+    const span = rider ? 4.05 : gate ? 9.4 : 6.2;
+    const draw = (sky) => (close
+      ? makeView({ width: w, height: 290 + sky, from: rider ? 14.55 : gate ? 13.7 : 16.6, perMile: w / span, base: (rider ? 238 : 208) + sky, rise: rider ? 126 : 88, size: rider ? .95 : .86, dip: rider ? 62 : 66 })
+      : makeView({ width: w, height: 402 + sky, from: 13.9, perMile: w / 11.52, base: 330 + sky, rise: 190, size: 1.06, dip: 112 }));
+    const board = (v) => signBox(v, {
+      mile: plan.mile, name: plan.place, detail: `${pickedUp ? 'Picked up' : 'Meet about'} ${clock(pickupMinute)}`,
+      big: true, text: size, beside: gate || (close && !rider), edge: Math.min(w, visible / z),
+    });
+    // Larger text makes a taller sign, so add as much sky as it needs.
+    const first = draw(0);
+    const sky = Math.max(0, 14 - board(first).top);
+    const chosen = sky ? draw(sky) : first;
+    return { zoom: z, text: size, view: chosen, meetSign: board(chosen) };
+  }, [close, focus, gate, shown, visible, rem, plan, pickedUp, pickupMinute]);
 
   const { x, y, roadY, slope, size, width, height } = view;
-  const text = rem / Math.min(1, zoom);
-  const meetText = ride.pickedUp ? `Picked up ${clock(ride.pickupMinute)}` : `Meet about ${clock(ride.pickupMinute)}`;
-  const meetSign = signBox(view, { mile: ride.plan.mile, name: ride.plan.place, detail: meetText, big: true, text, beside: gate || (close && focus === 'driver') });
-  const lunchSign = signBox(view, { mile: TRAIL.lunch, name: 'Fen Station', detail: 'Lunch at noon', text });
+  const lunchSign = signBox(view, { mile: TRAIL.lunch, name: 'Fen Station', detail: 'Lunch at noon', text, edge: width });
   const signs = close ? [meetSign] : [meetSign, lunchSign];
 
   // On the way to the gate the van leaves the road at the start of the farm track.

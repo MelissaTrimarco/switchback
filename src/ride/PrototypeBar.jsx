@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { clock, LAST_MINUTE, miles } from './model';
+import Steady from './Steady';
 
 const LINKS = [
   { view: 'organizer', name: 'Organizer' },
@@ -50,7 +51,7 @@ export default function PrototypeBar({ path, ride, time, setTime, onRestart }) {
         <ul>
           {LINKS.map(({ view, name }) => {
             const inside = view === 'driver' && path === 'directions';
-            return <li key={view}><a href={`#${view}`} aria-current={path === view ? 'page' : inside ? 'true' : undefined}>{name}</a></li>;
+            return <li key={view}><a href={`#${view}`} data-name={name} aria-current={path === view ? 'page' : inside ? 'true' : undefined}>{name}</a></li>;
           })}
         </ul>
       </nav>
@@ -60,7 +61,7 @@ export default function PrototypeBar({ path, ride, time, setTime, onRestart }) {
         <input id="time" type="range" min="0" max={LAST_MINUTE} step="1" value={minute}
           aria-valuetext={`${clock(minute, true)}. ${spoken}`}
           onChange={(e) => { setPlaying(false); setTime(Number(e.target.value)); }} style={{ '--done': `${(time / LAST_MINUTE) * 100}%` }} />
-        <button type="button" onClick={press}>{ended ? 'Reset' : running ? 'Pause' : 'Play'}</button>
+        <button type="button" onClick={press}><Steady fits={['Reset', 'Pause', 'Play']}>{ended ? 'Reset' : running ? 'Pause' : 'Play'}</Steady></button>
       </div>
     </header>
   );

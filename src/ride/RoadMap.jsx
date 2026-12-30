@@ -122,8 +122,10 @@ export default function RoadMap({ ride }) {
         <Label x={416} y={112} size={text} anchor="middle">Station Road</Label>
         <Label x={472} y={266} size={text} anchor="end">Mill Road</Label>
         {ride.plan.id === 'gate' && <Label x={420} y={362 + 12 * w + text} size={text} anchor="middle">Cobb Lane</Label>}
-        {(ride.plan.id === 'gate' || scale > 1) && <Label x={222 - 6 * w} y={306} size={text} anchor="end">Quarry Track</Label>}
-        <Label x={404} y={222} size={text} anchor="middle">Harrow Wood</Label>
+        {scale > 1 && <Label x={222 - 6 * w} y={306} size={text} anchor="end">Quarry Track</Label>}
+        {/* On a phone the track's name takes two lines, and the wood gives up its label. */}
+        {scale <= 1 && ride.plan.id === 'gate' && ['Quarry', 'Track'].map((word, i) => <Label key={word} x={222 - 6 * w} y={296 + i * text * 1.1} size={text} anchor="end">{word}</Label>)}
+        {(ride.plan.id === 'cobb' || scale > 1) && <Label x={404} y={222} size={text} anchor="middle">Harrow Wood</Label>}
         <Label x={300} y={474} size={text} anchor="middle">River Fen</Label>
 
         <circle cx={meet[0]} cy={meet[1]} r={11 * w} fill="var(--white)" stroke="var(--ink)" strokeWidth={5 * w} />
