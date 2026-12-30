@@ -47,6 +47,10 @@ export default function PrototypeBar({ path, ride, time, setTime, onRestart }) {
 
   return (
     <header className="bar">
+      <div className="about">
+        <p><strong>Demo controls</strong> <span>Prototype with simulated data</span></p>
+        <a href="https://melissatrimarco.com"><span className="long">Melissa Trimarco’s </span><span className="word">portfolio</span></a>
+      </div>
       <nav aria-label="See the ride as">
         <ul>
           {LINKS.map(({ view, name }) => {
