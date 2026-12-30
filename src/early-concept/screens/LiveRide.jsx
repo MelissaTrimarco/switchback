@@ -109,7 +109,7 @@ export default function LiveRide() {
             boxShadow: '0 8px 24px -8px rgba(0,0,0,0.15)',
           }}>
             <div style={{ fontSize: 10, color: '#2A0F47', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', opacity: 0.6 }}>
-              Day 1 · Cedar City
+              Day 1 · Harrow Falls
             </div>
             <div style={{ display: 'flex', gap: 14, marginTop: 4, alignItems: 'baseline' }}>
               <div>
@@ -138,7 +138,7 @@ export default function LiveRide() {
           </div>
         </div>
 
-        {/* ── SLURRY RISK BANNER (Gemini feature) ────────── */}
+        {/* ── SLURRY RISK BANNER ────────── */}
         <div style={{
           position: 'absolute', top: 148, left: 16, right: 16,
           background: 'rgba(168,216,122,0.92)', backdropFilter: 'blur(20px)',
@@ -183,7 +183,7 @@ export default function LiveRide() {
             ))}
           </div>
 
-          {/* Trail Beats media widget (Gemini feature) */}
+          {/* Trail Beats media widget */}
           <div style={{
             background: 'rgba(245,55,92,0.06)', borderRadius: 14,
             padding: '10px 14px', marginBottom: 12,
@@ -240,7 +240,7 @@ export default function LiveRide() {
                 Next SAG meetup · Tara
               </div>
               <div style={{ fontFamily: 'var(--f-display)', fontWeight: 600, fontSize: 16, marginTop: 2 }}>
-                Panguitch Lake overlook
+                Tarn Lake overlook
               </div>
               <div style={{ display: 'flex', gap: 12, marginTop: 4, fontSize: 11, fontFamily: 'var(--f-mono)', opacity: 0.8 }}>
                 <span>4.2 mi</span>

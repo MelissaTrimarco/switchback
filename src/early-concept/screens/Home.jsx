@@ -78,7 +78,7 @@ export default function Home({ onTabChange }) {
 
               <div>
                 <div style={{ fontFamily: 'var(--f-display)', fontWeight: 800, fontSize: 44, lineHeight: 0.95, letterSpacing: '-0.03em' }}>
-                  Bryce Canyon
+                  Harrow Falls
                 </div>
                 <div style={{ fontFamily: 'var(--f-editorial)', fontStyle: 'italic', fontSize: 30, lineHeight: 1, marginTop: 2, color: 'rgba(255,255,255,0.85)' }}>
                   loop &amp; rim
@@ -127,9 +127,9 @@ export default function Home({ onTabChange }) {
         {/* Trip list */}
         <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           {[
-            { title: 'Lost Coast',    sub: 'gravel · 3 days',   date: 'Jun 22', mi: '120 mi', n: 6, photoBg: 'linear-gradient(135deg, #1184CE, #901DF5)' },
-            { title: 'Skyline Drive', sub: 'tarmac · 5 days',   date: 'Aug 04', mi: '310 mi', n: 8, photoBg: 'linear-gradient(135deg, #F5375C, #901DF5)' },
-            { title: 'Adirondacks',   sub: 'mixed · weekend',   date: 'Sep 19', mi: '85 mi',  n: 4, photoBg: 'linear-gradient(135deg, #A8D87A, #1184CE)' },
+            { title: 'Pebble Shore',    sub: 'gravel · 3 days',   date: 'Jun 22', mi: '120 mi', n: 6, photoBg: 'linear-gradient(135deg, #1184CE, #901DF5)' },
+            { title: 'High Fell Road', sub: 'tarmac · 5 days',   date: 'Aug 04', mi: '310 mi', n: 8, photoBg: 'linear-gradient(135deg, #F5375C, #901DF5)' },
+            { title: 'Birch Lakes',   sub: 'mixed · weekend',   date: 'Sep 19', mi: '85 mi',  n: 4, photoBg: 'linear-gradient(135deg, #A8D87A, #1184CE)' },
           ].map((t, i) => (
             <div key={i} className="card" style={{ padding: 14, display: 'flex', gap: 14, alignItems: 'center' }}>
               <div style={{

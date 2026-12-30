@@ -1,44 +1,57 @@
 # Switchback
 
-A mobile app design concept for Wild Spokes — a women's cycling group based in suburban Chicago. This started as a design exercise and turned into a full interactive prototype I'm using as a portfolio piece.
+A group cycling app prototype. It follows one moment on a ride: Mira is tired and needs a lift, and Tara is driving the support van to meet her where the trail crosses a road.
 
-The idea came from actually riding with a group and noticing how much coordination happens over text threads: who's packing the first aid kit, who owes who for the Airbnb, where's the SAG van. Felt like there was a real app in there.
+**Wild Spokes, its riders and every place in this project are fictional.** The phone numbers are made up too, and no real location data is used.
+
+The idea came from actually riding with a group and noticing how much coordination happens over text threads: who's packing the first aid kit, who owes who for lunch, where's the SAG van. Felt like there was a real app in there.
 
 ## What it is
 
-Seven screens built as a React web app, laid out as an interactive design canvas. Click any screen to zoom in, use arrow keys to step through them, tab navigation works between related screens.
+The same ride, seen by three people:
 
-**Screens:**
-- Home — group dashboard, upcoming trip countdown
-- Trip Detail — day-by-day itinerary with stops and elevation
-- Live Ride — GPS map view with crew positions and live stats
-- Packing — collaborative gear list with assignments
-- Chat — group messaging with channels and pinned alerts
-- Expenses — trip cost split and receipt tracking
-- Profile / Crew — group settings and member roster
+- **Organizer:** where all 12 people are, and a way to message everyone
+- **Rider:** how far to the meeting point, in numbers big enough to read while moving, and a way out if it's too far
+- **Van driver:** how far to drive, plus a map and turn-by-turn directions
 
-A few features on the Live Ride screen I'm particularly happy with: a road condition banner (slurry risk from recent rain), a media player widget synced to your pace, and a SAG meetup countdown card.
+The dark green bar at the top isn't part of the app. It switches between people and moves time from 11:20 to 11:35, so you can watch the ride play out. Things you change carry over: if Mira asks for a closer meeting point, Tara's route changes, and a message from the organizer shows up for both of them.
 
-## Stack
+Every view works on a phone and on a desktop.
 
-- React 18 + Vite
-- CSS custom properties for the design token system — no CSS-in-JS library
-- Per-screen color anchor system (each screen overrides `--pine` to its accent color)
-- SVG icon set, all stroke-based
-- Google Fonts: Outfit, Inter, Geist Mono, Instrument Serif
-- No routing library — state-based navigation
+## How it works
+
+- React 19 and Vite, with no other runtime libraries
+- `src/ride/model.js` works out every distance, time and sentence from one function, so the three views can't disagree
+- The landscape and the road map are SVG, drawn from that same data
+- Colors are CSS custom properties in `src/tokens.css`
+- Addresses use the URL hash (`#rider`, `#directions`), so each view can be linked to
+- Outfit is the typeface, served with the site
+
+## Accessibility
+
+- Text meets 4.5:1 contrast and meaningful shapes meet 3:1. `npm test` checks this against the color tokens.
+- Routes, riders and the van always have a label, a shape or an outline as well as a color
+- Everything works from a keyboard, and dialogs return focus when they close
+- Drawings have a text description that updates with the ride, and directions are also a list
+- Playback respects reduced motion settings
 
 ## Running locally
 
 ```bash
 npm install
 npm run dev
+npm test
+npm run lint
 ```
+
+## Earlier version
+
+`src/early-concept` holds the first seven screens (home, trip, live ride, packing, chat, expenses, profile). They aren't part of the site right now. They'll be redesigned in the current style before they come back.
 
 ## Notes
 
-This is a prototype / portfolio project, not a real product. The data is all hardcoded. If it ever became a real app the obvious next step would be React Native — the component structure maps over pretty cleanly.
+This is a prototype and portfolio project, not a real product. Calls and messages aren't sent, and nothing is saved.
 
 ## License
 
-MIT — use whatever you want from it.
+MIT, for the code. Outfit is licensed under the SIL Open Font License.

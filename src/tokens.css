@@ -1,0 +1,44 @@
+/* Maple palette. Change a color here and every screen follows.
+   Contrast for each pairing below is checked in tests/contrast.test.js. */
+:root {
+  /* Neutrals */
+  --ivory: #F5F2EC;
+  --oat: #E5DDD0;
+  --charcoal: #263238;
+  --white: #FFFFFF;
+  --taupe: #7F7576;
+  /* Greens */
+  --evergreen-200: #CBD5D1;
+  --evergreen-300: #A6B8AF;
+  --sea-glass: #6B8C8A;
+  --blue-spruce: #4F6F6D;
+  --evergreen-600: #4A6256;
+  --evergreen-deep: #34483F;
+  /* Blues */
+  --slate-100: #E9F0F2;
+  --slate-200: #C8D8DE;
+  --slate-300: #9DBAC6;
+  --slate: #526C78;
+  /* Roses and plums */
+  --rose-200: #EACFC8;
+  --rose-clay: #B57872;
+  --rosewood-deep: #854A45;
+  --heather: #8E6C7A;
+  --aubergine: #49343F;
+
+  /* What each color is for */
+  --page: var(--ivory);
+  --ink: var(--charcoal);
+  --ground: var(--charcoal);
+  --on-ground: var(--white);
+  --rider: var(--rosewood-deep);
+  --on-rider: var(--white);
+  --van: var(--slate-300);
+  --stop: var(--aubergine);
+  --on-stop: var(--white);
+  --hill: var(--evergreen-600);
+  --trail: var(--oat);
+  --marker: var(--rose-200);
+
+  --font: 'Outfit Variable', Outfit, system-ui, sans-serif;
+}

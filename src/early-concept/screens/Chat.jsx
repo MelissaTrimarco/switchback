@@ -1,4 +1,4 @@
-import { Icon, TabBar, Avatar, AvatarStack, Phone } from '../components/shared';
+import { Icon, Avatar, AvatarStack, Phone } from '../components/shared';
 
 function Msg({ name, idx, side, time, role, children }) {
   const isMe = side === 'right';
@@ -34,7 +34,7 @@ function Msg({ name, idx, side, time, role, children }) {
   );
 }
 
-export default function Chat({ onTabChange }) {
+export default function Chat() {
   return (
     <Phone anchor="blue">
       <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -57,7 +57,7 @@ export default function Chat({ onTabChange }) {
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontFamily: 'var(--f-display)', fontWeight: 600, fontSize: 15, color: 'var(--text)' }}>
-              Bryce Canyon trip
+              Harrow Falls trip
             </div>
             <div style={{ fontSize: 11, color: 'var(--text-3)', display: 'flex', alignItems: 'center', gap: 4 }}>
               <div style={{ width: 6, height: 6, borderRadius: 999, background: 'var(--pine-soft)' }} />
@@ -107,7 +107,7 @@ export default function Chat({ onTabChange }) {
           <Icon.pin style={{ width: 16, height: 16, color: '#B8930A', flexShrink: 0, marginTop: 2 }} />
           <div style={{ flex: 1, fontSize: 12, color: 'var(--text-2)', lineHeight: 1.4 }}>
             <span style={{ fontWeight: 600, color: 'var(--text)' }}>Pinned · </span>
-            Meet at <span style={{ fontWeight: 600, color: 'var(--text)' }}>Centro Pizza</span> for lunch · mile 32 · ~12:30
+            Meet at <span style={{ fontWeight: 600, color: 'var(--text)' }}>Millstone Pizza</span> for lunch · mile 32 · ~12:30
           </div>
         </div>
 
@@ -118,7 +118,7 @@ export default function Chat({ onTabChange }) {
           </div>
 
           <Msg name="Jess" idx={0} side="left">
-            <div>Brewery stop after we descend? Bryce Brews opens at 4.</div>
+            <div>Brewery stop after we descend? Fen Station Taproom opens at 4.</div>
           </Msg>
 
           <Msg name="Sara" idx={1} side="left" time="9:26">
@@ -126,7 +126,7 @@ export default function Chat({ onTabChange }) {
             <div style={{ borderRadius: 12, overflow: 'hidden', width: 200, height: 110, background: 'linear-gradient(135deg, var(--sky), var(--pine))', position: 'relative' }}>
               <div className="topo" style={{ position: 'absolute', inset: 0, color: 'rgba(255,255,255,0.2)' }} />
               <div style={{ position: 'absolute', bottom: 8, left: 10, color: '#fff', fontSize: 10, fontFamily: 'var(--f-mono)', fontWeight: 600, background: 'rgba(0,0,0,0.3)', padding: '3px 8px', borderRadius: 6 }}>
-                📍 Red Canyon
+                📍 Alder Ridge
               </div>
             </div>
           </Msg>
@@ -144,7 +144,7 @@ export default function Chat({ onTabChange }) {
           </Msg>
 
           <Msg name="Tara" idx={4} side="left" time="9:48" role="SAG">
-            <div>Pulling into Centro now, grabbing the table on the patio. Wave when you roll up 🚐</div>
+            <div>Pulling into Millstone now, grabbing the table on the patio. Wave when you roll up 🚐</div>
           </Msg>
 
           {/* Typing indicator */}

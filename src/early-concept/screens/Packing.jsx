@@ -34,7 +34,7 @@ export default function Packing({ onTabChange }) {
         {/* Header */}
         <div style={{ padding: '6px 24px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
-            <div className="eyebrow">Bryce Canyon · Day 1—4</div>
+            <div className="eyebrow">Harrow Falls · Day 1—4</div>
             <div className="display" style={{ fontSize: 30, marginTop: 4 }}>
               What we're <span className="editorial" style={{ color: 'var(--raspberry)' }}>hauling.</span>
             </div>

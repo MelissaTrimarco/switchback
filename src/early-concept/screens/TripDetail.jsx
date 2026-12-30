@@ -1,21 +1,21 @@
-import { Icon, TabBar, AvatarStack, Phone } from '../components/shared';
+import { Icon, TabBar, Phone } from '../components/shared';
 
 const days = [
   {
     d: 'Day 01', date: 'Wed · May 14', mi: '62', gain: '+2,800',
-    title: 'Cedar City → Red Canyon',
+    title: 'Harrow Falls → Alder Ridge',
     stops: [
-      { t: 'bed',  name: 'Best Western Plus Cedar City',  sub: 'Check-out · 7:30 am',   tag: 'Lodging' },
-      { t: 'fork', name: 'Centro Woodfired Pizza',        sub: 'Lunch · mile 32',        tag: 'Food'    },
-      { t: 'pin',  name: 'Red Canyon Visitor Center',     sub: 'Photo + water · mile 51',tag: 'Stop'    },
-      { t: 'bed',  name: 'Bryce Canyon Pines Motel',      sub: 'Check-in · ~5:00 pm',    tag: 'Lodging' },
+      { t: 'bed',  name: 'Harrow Falls Inn',  sub: 'Check-out · 7:30 am',   tag: 'Lodging' },
+      { t: 'fork', name: 'Millstone Pizza',        sub: 'Lunch · mile 32',        tag: 'Food'    },
+      { t: 'pin',  name: 'Alder Ridge overlook',     sub: 'Photo + water · mile 51',tag: 'Stop'    },
+      { t: 'bed',  name: 'Alder Ridge Lodge',      sub: 'Check-in · ~5:00 pm',    tag: 'Lodging' },
     ],
   },
   {
     d: 'Day 02', date: 'Thu · May 15', mi: '48', gain: '+3,400',
     title: 'Rim Trail loop',
     stops: [
-      { t: 'beer', name: 'Bryce Brews', sub: 'Pre-ride coffee · 7am', tag: 'Stop' },
+      { t: 'beer', name: 'Fen Station Taproom', sub: 'Pre-ride coffee · 7am', tag: 'Stop' },
     ],
   },
 ];
@@ -69,7 +69,7 @@ export default function TripDetail({ onTabChange }) {
             <div style={{ fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 600, color: 'rgba(255,255,255,0.75)', marginBottom: 6 }}>
               May 14 — 18 · 4 days
             </div>
-            <div className="display" style={{ fontSize: 40, lineHeight: 0.95 }}>Bryce Canyon</div>
+            <div className="display" style={{ fontSize: 40, lineHeight: 0.95 }}>Harrow Falls</div>
             <div style={{ fontFamily: 'var(--f-editorial)', fontStyle: 'italic', fontSize: 28, lineHeight: 1, marginTop: 2, color: 'rgba(255,255,255,0.85)' }}>
               loop &amp; rim
             </div>
