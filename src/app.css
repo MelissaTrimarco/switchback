@@ -51,8 +51,13 @@ h1:focus, h1:focus-visible { outline: none; }
 .app-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 .6rem; font-size: 1rem; font-weight: 500; }
 .brand { font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; }
 .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem 3rem; margin-top: 1.75rem; }
-.hero h1 { font-size: clamp(2.35rem, 4.2vw, 3.75rem); }
-.hero h1 span { display: block; text-wrap: balance; }
+.hero h1, .hero .h1 { font-size: clamp(2.35rem, 4.2vw, 3.75rem); }
+.hero .h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.04; }
+.steady { display: grid; }
+.steady > * { grid-area: 1 / 1; white-space: pre-line; }
+.steady > [data-fit], .steady > .fit { visibility: hidden; }
+[data-fit]::before { content: attr(data-fit); }
+h1 .steady > *, .hero .h1 { text-wrap: balance; }
 .lede { max-width: 35rem; margin-top: 1rem; font-size: 1.25rem; }
 
 .btn {
@@ -79,11 +84,12 @@ h1:focus, h1:focus-visible { outline: none; }
 
 .distance { display: flex; }
 .number { font-weight: 800; letter-spacing: -.045em; line-height: .8; font-variant-numeric: lining-nums; }
-.person .distance { align-items: flex-end; gap: 1.25rem; }
+.person .distance { display: grid; grid-template: "number unit" 1fr "number detail" auto / auto auto; gap: 0 1.25rem; }
 .person .hero h1 { max-width: 11em; }
-.person .number { font-size: clamp(8.5rem, 15vw, 13rem); margin-left: -.03em; }
-.person .unit { display: grid; font-size: 1.25rem; line-height: 1.25; max-width: 11em; }
-.person .unit strong { font-size: 1.5rem; }
+/* A fixed width, because a 1 is narrower than a 4. */
+.person .number { grid-area: number; min-width: 1.42em; font-size: clamp(8.5rem, 15vw, 13rem); margin-left: -.03em; }
+.person .unit { grid-area: unit; align-self: end; font-size: 1.5rem; line-height: 1.15; }
+.person .detail { grid-area: detail; max-width: 12em; font-size: 1.25rem; line-height: 1.25; }
 .person .ground { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; }
 .notes { flex: 1 1 24rem; max-width: 40rem; display: grid; gap: .5rem; }
 .sent { padding: .75rem 1rem; border-radius: 6px; background: var(--rose-200); color: var(--ink); }
@@ -147,15 +153,18 @@ textarea[aria-invalid] { border-color: var(--rosewood-deep); }
 @media (max-width: 599px) {
   .bar { font-size: 1rem; }
   .bar nav, .time { width: 100%; }
-  .bar ul { justify-content: space-between; margin-right: -.75rem; }
-  .time { gap: .6rem; }
+  .bar ul { flex-wrap: wrap; justify-content: space-between; margin-right: -.75rem; }
+  .time { flex-wrap: wrap; gap: .25rem .6rem; padding-bottom: .25rem; }
   .time label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .time input { flex: 1; width: 0; }
-  .time button { min-width: 0; }
+  .time input { flex: 1 1 5.5rem; width: 5.5rem; }
+  .time button { min-width: 4.7em; }
   .crew { grid-template-columns: 1fr; }
-  .person .unit { font-size: 1.125rem; }
-  .person .unit strong { font-size: 1.25rem; }
-  .person .number { font-size: clamp(6.5rem, 37vw, 9rem); }
+  .hero h1, .hero .h1 { font-size: clamp(1.75rem, 9.2vw, 2.35rem); }
+  .person .hero h1 { max-width: none; }
+  .person .distance { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .9rem 1rem; }
+  .person .unit { flex: 1 0 min-content; font-size: 1.25rem; }
+  .person .number { font-size: min(37vw, 9rem); }
+  .person .detail { flex: 1 0 100%; width: 0; max-width: none; font-size: 1.125rem; }
 }
 @media (forced-colors: active) {
   .bar a[aria-current] { outline: 2px solid; }

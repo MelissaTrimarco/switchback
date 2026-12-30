@@ -95,53 +95,62 @@ const Land = memo(function Land({ view }) {
   );
 });
 
-function Sign({ view, mile, name, detail, big, text }) {
-  const { x, y, size, width } = view;
+/** Where a sign's board goes: above the heads of riders passing behind it. */
+function signBox({ x, y, size, width, from, perMile }, { mile, name, detail, big, text, beside }) {
   const nameSize = text * (big ? 1.5 : 1.06);
   const w = Math.max(name.length * nameSize * .56, detail.length * text * .53) + text * 1.7;
   const h = nameSize + text + text * 1.25;
-  const post = (big ? 96 : 76) * size;
-  const cx = Math.min(width - w / 2 - 8, Math.max(w / 2 + 8, x(mile)));
-  const top = y(mile) - post - h;
-  const bg = big ? 'var(--white)' : 'var(--stop)';
+  // "beside" puts it past the meeting point, so it can't hide riders who are nearly there.
+  const cx = Math.min(width - w / 2 - 8, Math.max(w / 2 + 8, beside ? x(mile) + w / 2 + 2 : x(mile)));
+  let bottom = y(mile) - (big ? 84 : 76) * size;
+  for (let px = cx - w / 2 - 10; px <= x(mile); px += 6) bottom = Math.min(bottom, y(from + px / perMile) - 80 * size);
+  bottom = Math.max(bottom, h + 6);
+  return { cx, w, h, bottom, top: bottom - h, nameSize, text, name, detail, big };
+}
+
+function Sign({ view, box }) {
+  const { y, size, from, perMile } = view;
+  const { cx, w, h, top, bottom, nameSize, text, name, detail, big } = box;
   const fg = big ? 'var(--ink)' : 'var(--on-stop)';
+  const post = (px) => `M${px} ${y(from + px / perMile)} V${bottom}`;
   return (
     <g>
-      <path d={`M${cx - w * .3} ${y(mile)} V${top + h} M${cx + w * .3} ${y(mile)} V${top + h}`} stroke="var(--ink)" strokeWidth={5 * size} />
-      <rect x={cx - w / 2} y={top} width={w} height={h} rx="6" fill={bg} stroke="var(--ink)" strokeWidth="3" />
+      <path d={`${post(cx - w * .3)} ${post(cx + w * .3)}`} stroke="var(--ink)" strokeWidth={5 * size} />
+      <rect x={cx - w / 2} y={top} width={w} height={h} rx="6" fill={big ? 'var(--white)' : 'var(--stop)'} stroke="var(--ink)" strokeWidth="3" />
       <text x={cx} y={top + text * .5 + nameSize * .86} textAnchor="middle" fontSize={nameSize} fontWeight="700" fill={fg}>{name}</text>
       <text x={cx} y={top + h - text * .62} textAnchor="middle" fontSize={text} fontWeight="500" fill={fg}>{detail}</text>
     </g>
   );
 }
 
-function Group({ view, mile, count, label, highlight, looks, text, signs, fadeLast }) {
+function Group({ view, mile, count, label, short, highlight, looks, text, signs, fadeLast }) {
   const { x, y, size, perMile, slope, width } = view;
   const gap = (37 * size) / perMile;
   const spots = Array.from({ length: count }, (_, i) => mile - i * gap);
-  const w = label.length * text * .55 + text * 1.7;
   const cx = x(mile - ((count - 1) * gap) / 2);
-  if (cx + w / 2 < 0 || cx - w / 2 > width) return null;
+  if (cx < -80 * size || cx - 80 * size > width) return null;
   const h = text * 2;
-  let tagX = Math.min(width - w / 2 - 6, Math.max(w / 2 + 6, cx));
-  let bottom = Math.min(...spots.map(y)) - 86 * size;
-  // At a road sign, the name tag moves behind the group so neither covers the other.
-  const atSign = signs.some((s) => Math.abs(x(s) - tagX) < w / 2 + text * 5.4);
-  if (atSign) {
-    tagX = x(spots.at(-1)) - 34 * size - w / 2;
-    bottom = y(spots.at(-1)) - 28 * size;
-  }
-  const showTag = tagX - w / 2 > 4;
+  const place = (name) => {
+    const w = name.length * text * .55 + text * 1.7;
+    const at = Math.min(width - w / 2 - 6, Math.max(w / 2 + 6, cx));
+    const bottom = Math.min(...spots.map(y)) - 86 * size;
+    const clear = signs.every((s) => Math.abs(s.cx - at) > (w + s.w) / 2 + 2 || bottom < s.top - 4 || bottom - h > s.bottom + 4);
+    if (clear) return { name, w, tagX: at, bottom };
+    // At a road sign, the name tag moves behind the group so neither covers the other.
+    const behind = x(spots.at(-1)) - 34 * size - w / 2;
+    return behind - w / 2 > 4 ? { name, w, tagX: behind, bottom: y(spots.at(-1)) - 28 * size } : null;
+  };
+  const tag = place(label) ?? (short && place(short));
   return (
     <g>
       {spots.map((m, i) => (
         <Rider key={i} x={x(m)} y={y(m) - 3 * size} scale={size} angle={slope(y, m, 20)}
           look={looks + i} lead={highlight && i === 0} faded={fadeLast && i === count - 1} />
       )).reverse()}
-      {showTag && (
+      {tag && (
         <>
-          <rect x={tagX - w / 2} y={bottom - h} width={w} height={h} rx={h / 2} fill={highlight ? 'var(--rider)' : 'var(--ink)'} />
-          <text x={tagX} y={bottom - h * .33} textAnchor="middle" fontSize={text} fontWeight="600" fill="var(--on-rider)">{label}</text>
+          <rect x={tag.tagX - tag.w / 2} y={tag.bottom - h} width={tag.w} height={h} rx={h / 2} fill={highlight ? 'var(--rider)' : 'var(--ink)'} />
+          <text x={tag.tagX} y={tag.bottom - h * .33} textAnchor="middle" fontSize={text} fontWeight="600" fill="var(--on-rider)">{tag.name}</text>
         </>
       )}
     </g>
@@ -163,25 +172,31 @@ export default function TrailScene({ ride, focus = 'all' }) {
   // The van needs a wider window when it is going all the way to Quarry Gate.
   const gate = ride.plan.id === 'gate';
 
+  // Labels follow the reader's own text size, up to a point.
+  const rem = Math.min(22, Math.max(16, parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
+
   const { view, zoom } = useMemo(() => {
     if (close) {
       const rider = focus === 'rider';
-      const from = rider ? 14.55 : gate ? 14.9 : 16.6;
-      const span = rider ? 4.05 : gate ? 8 : 6.2;
+      const from = rider ? 14.55 : gate ? 13.7 : 16.6;
+      const span = rider ? 4.05 : gate ? 9.4 : 6.2;
+      const room = (rem - 16) * 4; // taller signs need more sky
       return {
         zoom: 1,
-        view: makeView({ width: shown, height: rider ? 290 : 262, from, perMile: shown / span, base: rider ? 238 : 178, rise: rider ? 126 : 88, size: rider ? .95 : .86, dip: rider ? 62 : 66 }),
+        view: makeView({ width: shown, height: 290 + room, from, perMile: shown / span, base: (rider ? 238 : 208) + room, rise: rider ? 126 : 88, size: rider ? .95 : .86, dip: rider ? 62 : 66 }),
       };
     }
     const z = Math.min(1.25, Math.max(.72, shown / 1440));
     const width = shown / z;
     return { zoom: z, view: makeView({ width, height: 402, from: 13.9, perMile: width / 11.52, base: 330, rise: 190, size: 1.06, dip: 112 }) };
-  }, [close, focus, gate, shown]);
+  }, [close, focus, gate, shown, rem]);
 
   const { x, y, roadY, slope, size, width, height } = view;
-  const text = 16 / Math.min(1, zoom);
+  const text = rem / Math.min(1, zoom);
   const meetText = ride.pickedUp ? `Picked up ${clock(ride.pickupMinute)}` : `Meet about ${clock(ride.pickupMinute)}`;
-  const signs = [ride.plan.mile, TRAIL.lunch];
+  const meetSign = signBox(view, { mile: ride.plan.mile, name: ride.plan.place, detail: meetText, big: true, text, beside: gate || (close && focus === 'driver') });
+  const lunchSign = signBox(view, { mile: TRAIL.lunch, name: 'Fen Station', detail: 'Lunch at noon', text });
+  const signs = close ? [meetSign] : [meetSign, lunchSign];
 
   // On the way to the gate the van leaves the road at the start of the farm track.
   const vanMile = ride.vanTrailMile >= TRAIL.cobb
@@ -203,6 +218,7 @@ export default function TrailScene({ ride, focus = 'all' }) {
         {riderNose < ride.plan.mile && [['var(--white)', 16], ['var(--rider)', 9]].map(([stroke, w]) => (
           <path key={w} d={smooth(steps(riderNose, ride.plan.mile).map((m) => [x(m), y(m)]))} fill="none" stroke={stroke} strokeWidth={w * size} strokeLinecap="round" />
         ))}
+        {signs.map((box) => <Sign key={box.name} view={view} box={box} />)}
         {!close && (
           <>
             <Group view={view} mile={ride.frontMile} count={4} label="Front four" looks={4} text={text} signs={signs} fadeLast={ride.frontMile < TRAIL.lunch} />
@@ -211,9 +227,7 @@ export default function TrailScene({ ride, focus = 'all' }) {
         )}
         {ride.pickedUp
           ? <Group view={view} mile={ride.riderMile} count={1} label="Sara" looks={1} text={text} signs={signs} />
-          : <Group view={view} mile={ride.riderMile} count={2} label={focus === 'rider' ? 'You and Sara' : 'Mira and Sara'} highlight looks={0} text={text} signs={signs} />}
-        {!close && <Sign view={view} mile={TRAIL.lunch} name="Fen Station" detail="Lunch at noon" text={text} />}
-        <Sign view={view} mile={ride.plan.mile} name={ride.plan.place} detail={meetText} big text={text} />
+          : <Group view={view} mile={ride.riderMile} count={2} label={focus === 'rider' ? 'You and Sara' : 'Mira and Sara'} short={focus === 'rider' ? 'You' : 'Mira'} highlight looks={0} text={text} signs={signs} />}
         <Van x={x(vanSpot)} y={(roadY(vanSpot - .3) + roadY(vanSpot + .3)) / 2 + 4 * size} scale={size * 1.05} angle={slope(roadY, vanSpot, 11)} />
       </svg>
     </div>

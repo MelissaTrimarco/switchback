@@ -95,20 +95,20 @@ export function riderCopy(r) {
   if (r.pickedUp) {
     return {
       title: 'You’re in the van with Tara',
-      number: miles(r.lunchMiles), unit: 'miles to lunch', detail: `Fen Station about ${clock(r.pickupMinute + r.lunchMinutes)}`,
+      number: miles(r.lunchMiles), unit: 'to lunch', detail: `Fen Station about ${clock(r.pickupMinute + r.lunchMinutes)}`,
       note: 'Sara is riding on and will meet you at Fen Station.',
     };
   }
   if (r.riderThere) {
     return {
       title: `Wait for Tara at ${place}`,
-      number: miles(r.vanLeft), unit: 'miles until Tara', detail: `${plural(r.vanMinutesLeft, 'minute')}, about ${clock(r.plan.vanMinutes)}`,
+      number: miles(r.vanLeft), unit: 'until Tara', detail: `${plural(r.vanMinutesLeft, 'minute')}, about ${clock(r.plan.vanMinutes)}`,
       note: 'Sara is waiting with you. Tara is driving around to you.',
     };
   }
   return {
     title: `Tara will meet you at ${place}`,
-    number: miles(r.riderLeft), unit: 'miles to go',
+    number: miles(r.riderLeft), unit: 'to go',
     detail: `${plural(r.riderMinutesLeft, 'minute')}${r.wetAhead ? ', wet gravel at mile 17' : ''}`,
     note: r.vanThere
       ? 'Tara is there now. Sara is riding with you.'
@@ -121,21 +121,21 @@ export function driverCopy(r) {
   if (r.pickedUp) {
     return {
       title: 'Take Mira to Fen Station',
-      number: miles(r.lunchMiles), unit: 'miles to lunch', detail: `About ${clock(r.pickupMinute + r.lunchMinutes)}`,
+      number: miles(r.lunchMiles), unit: 'to lunch', detail: `About ${clock(r.pickupMinute + r.lunchMinutes)}`,
       note: '1 rider and 1 bike on board. You have 6 seats and 2 bike spots free.',
     };
   }
   if (r.vanThere) {
     return {
       title: `Wait for Mira at ${place}`,
-      number: miles(r.riderLeft), unit: 'miles until Mira', detail: `${plural(r.riderMinutesLeft, 'minute')}, about ${clock(r.plan.riderMinutes)}`,
+      number: miles(r.riderLeft), unit: 'until Mira', detail: `${plural(r.riderMinutesLeft, 'minute')}, about ${clock(r.plan.riderMinutes)}`,
       note: '1 rider, 1 bike. You have 7 seats and 3 bike spots free.',
     };
   }
   const spare = r.plan.riderMinutes - r.plan.vanMinutes;
   return {
     title: `Pick up Mira at ${place}`,
-    number: miles(r.vanLeft), unit: 'miles to go',
+    number: miles(r.vanLeft), unit: 'to go',
     detail: spare > 0
       ? `${plural(r.vanMinutesLeft, 'minute')}, with ${spare} to spare`
       : `${plural(r.vanMinutesLeft, 'minute')}. ${r.riderThere ? 'Mira is waiting there' : `Mira gets there at ${clock(r.plan.riderMinutes)}`}`,
@@ -190,3 +190,16 @@ export function nextTurn(r) {
   const index = turns.findIndex((t) => t.at > r.vanDone + 0.001);
   return index === -1 ? null : { ...turns[index], index, away: turns[index].at - r.vanDone };
 }
+
+// Every wording the phone screens can show. Layouts reserve room for the longest,
+// so nothing jumps when the time, the meeting point or the person changes.
+const every = Object.keys(PLANS).flatMap((id) => Array.from({ length: LAST_MINUTE + 1 }, (_, m) => rideAt(m, id)));
+const longest = (lines) => [...new Set(lines)].sort((a, b) => b.length - a.length).slice(0, 10);
+const people = every.flatMap((r) => [riderCopy(r), driverCopy(r)]);
+export const WORDINGS = {
+  title: longest(people.map((c) => c.title)),
+  unit: longest(people.map((c) => c.unit)),
+  detail: longest(people.map((c) => c.detail)),
+  note: longest(people.map((c) => c.note)),
+  organizer: longest(every.map((r) => JSON.stringify(organizerCopy(r)))).map((c) => JSON.parse(c)),
+};

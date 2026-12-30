@@ -60,7 +60,7 @@ export default function PrototypeBar({ path, ride, time, setTime, onRestart }) {
         <input id="time" type="range" min="0" max={LAST_MINUTE} step="1" value={minute}
           aria-valuetext={`${clock(minute, true)}. ${spoken}`}
           onChange={(e) => { setPlaying(false); setTime(Number(e.target.value)); }} style={{ '--done': `${(time / LAST_MINUTE) * 100}%` }} />
-        <button type="button" onClick={press}>{ended ? 'Start again' : running ? 'Pause' : 'Play'}</button>
+        <button type="button" onClick={press}>{ended ? 'Reset' : running ? 'Pause' : 'Play'}</button>
       </div>
     </header>
   );
