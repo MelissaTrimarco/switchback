@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { clock, LAST_MINUTE, miles } from './model';
 
 const LINKS = [
-  { href: '#/', name: 'Organizer' },
-  { href: '#/rider', name: 'Rider' },
-  { href: '#/driver', name: 'Van driver' },
+  { view: 'organizer', name: 'Organizer' },
+  { view: 'rider', name: 'Rider' },
+  { view: 'driver', name: 'Van driver' },
 ];
 const SECONDS_PER_MINUTE = 1.2;
 
@@ -48,10 +48,9 @@ export default function PrototypeBar({ path, ride, time, setTime, onRestart }) {
     <header className="bar">
       <nav aria-label="See the ride as">
         <ul>
-          {LINKS.map(({ href, name }) => {
-            const current = `#${path}` === href;
-            const inside = !current && href !== '#/' && `#${path}`.startsWith(href);
-            return <li key={href}><a href={href} aria-current={current ? 'page' : inside ? 'true' : undefined}>{name}</a></li>;
+          {LINKS.map(({ view, name }) => {
+            const inside = view === 'driver' && path === 'directions';
+            return <li key={view}><a href={`#${view}`} aria-current={path === view ? 'page' : inside ? 'true' : undefined}>{name}</a></li>;
           })}
         </ul>
       </nav>

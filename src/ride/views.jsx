@@ -111,7 +111,7 @@ export function Driver({ ride, drawn, message, onCall }) {
     <Person copy={driverCopy(ride)} drawn={drawn} focus="driver" message={message} extra={changed(ride)}>
       {!ride.pickedUp && (
         <>
-          {!ride.vanThere && <a className="btn light" href="#/driver/directions">Start directions</a>}
+          {!ride.vanThere && <a className="btn light" href="#directions">Start directions</a>}
           <button type="button" className={`btn ${ride.vanThere ? 'light' : 'ghost'}`} onClick={() => onCall('Mira')}>Call Mira</button>
         </>
       )}
@@ -172,7 +172,7 @@ export function Directions({ ride, drawn, message, onCall }) {
           </ol>
           <div className="buttons">
             {!ride.pickedUp && <button type="button" className="btn" onClick={() => onCall('Mira')}>Call Mira</button>}
-            <a className="btn outline" href="#/driver">End directions</a>
+            <a className="btn outline" href="#driver">End directions</a>
           </div>
         </div>
       </div>

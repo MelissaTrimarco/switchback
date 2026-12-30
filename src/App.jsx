@@ -6,15 +6,15 @@ import { CallDialog, MessageDialog, MeetingPointDialog } from './ride/dialogs';
 import { Directions, Driver, Organizer, Rider } from './ride/views';
 
 const VIEWS = {
-  '/': { title: 'Ride day for the organizer', View: Organizer },
-  '/rider': { title: 'Ride day for Mira, a rider', View: Rider },
-  '/driver': { title: 'Ride day for Tara, the van driver', View: Driver },
-  '/driver/directions': { title: 'Directions for Tara, the van driver', View: Directions },
+  organizer: { title: 'Ride day for the organizer', View: Organizer },
+  rider: { title: 'Ride day for Mira, a rider', View: Rider },
+  driver: { title: 'Ride day for Tara, the van driver', View: Driver },
+  directions: { title: 'Directions for Tara, the van driver', View: Directions },
 };
 
 export default function App() {
   const hash = useHash();
-  const path = VIEWS[hash] ? hash : '/';
+  const path = Object.hasOwn(VIEWS, hash) ? hash : 'organizer';
   const { title, View } = VIEWS[path];
 
   const [time, setTime] = useState(0); // minutes since 11:20, with fractions while playing

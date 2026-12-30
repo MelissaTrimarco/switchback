@@ -21,5 +21,5 @@ const subscribe = (cb) => {
 };
 
 export function useHash() {
-  return useSyncExternalStore(subscribe, () => window.location.hash.replace(/^#/, '') || '/');
+  return useSyncExternalStore(subscribe, () => window.location.hash.slice(1));
 }

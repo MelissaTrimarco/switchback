@@ -24,7 +24,7 @@ Every view works on a phone and on a desktop.
 - `src/ride/model.js` works out every distance, time and sentence from one function, so the three views can't disagree
 - The landscape and the road map are SVG, drawn from that same data
 - Colors are CSS custom properties in `src/tokens.css`
-- Addresses use the URL hash (`#/rider`, `#/driver/directions`), so each view can be linked to
+- Addresses use the URL hash (`#rider`, `#directions`), so each view can be linked to
 - Outfit is the typeface, served with the site
 
 ## Accessibility
