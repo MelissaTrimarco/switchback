@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clock, driverCopy, LAST_MINUTE, nextTurn, organizerCopy, PLANS, rideAt, riderCopy, TURNS } from '../src/ride/model.js';
+import { clock, driverCopy, LAST_MINUTE, nextTurn, organizerCopy, pickupNews, PLANS, rideAt, riderCopy, TURNS } from '../src/ride/model.js';
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.001, `${a} should be ${b}`);
 
@@ -49,5 +49,14 @@ test('no minute shows a broken number, a zero countdown or lunch after noon', ()
       assert.doesNotMatch(words, /NaN|undefined|null|-\d|"0\.0"|\b0 minutes|\b1 minutes/, `${id} at minute ${m}: ${words}`);
       assert.ok(r.pickupMinute + r.lunchMinutes <= 40);
     }
+  }
+});
+
+test('the pickup is announced once, with nothing said before it', () => {
+  for (const [plan, minute] of [['cobb', 14], ['gate', 15]]) {
+    const news = Array.from({ length: LAST_MINUTE + 1 }, (_, m) => pickupNews(rideAt(m, plan)));
+    assert.ok(news.slice(0, minute).every((text) => text === ''));
+    assert.equal(new Set(news.slice(minute)).size, 1);
+    assert.match(news[minute], /^Tara picked up Mira at /);
   }
 });

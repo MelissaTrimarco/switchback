@@ -14,7 +14,7 @@ The same ride, seen by three people:
 - **Rider:** how far to the meeting point, in numbers big enough to read while moving, and a way out if it's too far
 - **Van driver:** how far to drive, plus a map and turn-by-turn directions
 
-The dark green bar at the top isn't part of the app. It switches between people and moves time from 11:20 to 11:35, so you can watch the ride play out. Things you change carry over: if Mira asks for a closer meeting point, Tara's route changes, and a message from the organizer shows up for both of them.
+The dark green bar at the top, labeled "Demo controls", isn't part of the app. It switches between people and moves time from 11:20 to 11:35, so you can watch the ride play out. Things you change carry over: if Mira asks for a closer meeting point, Tara's route changes, and a message from the organizer shows up for both of them.
 
 Every view works on a phone and on a desktop.
 
@@ -33,7 +33,13 @@ Every view works on a phone and on a desktop.
 - Routes, riders and the van always have a label, a shape or an outline as well as a color
 - Everything works from a keyboard, and dialogs return focus when they close
 - Drawings have a text description that updates with the ride, and directions are also a list
+- Screen readers are told when Mira is picked up, even while the ride is playing
 - Playback respects reduced motion settings
+
+## Who made what
+
+- **The first seven screens** were a collaboration with Gemini, which taught me how to code them. They're in `src/early-concept`.
+- **The current ride day version** was coded by Claude. I chose the direction, tested it on a phone, asked for fixes and approved the changes.
 
 ## Running locally
 

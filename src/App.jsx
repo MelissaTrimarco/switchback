@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { clock, GROUP_SIZE, rideAt } from './ride/model';
+import { clock, GROUP_SIZE, pickupNews, rideAt } from './ride/model';
 import { useHash, useTextZoom } from './ride/hooks';
 import PrototypeBar from './ride/PrototypeBar';
 import { CallDialog, MessageDialog, MeetingPointDialog } from './ride/dialogs';
@@ -71,6 +71,8 @@ export default function App() {
         />
       </main>
       <p className="visually-hidden" role="status">{status}</p>
+      {/* On its own, so a sent message can't replace it. */}
+      <p className="visually-hidden" role="status">{pickupNews(ride)}</p>
       {dialog?.type === 'call' && <CallDialog name={dialog.name} onClose={close} />}
       {dialog?.type === 'message' && <MessageDialog ride={ride} onSend={send} onClose={close} />}
       {dialog?.type === 'plan' && <MeetingPointDialog ride={ride} onChoose={() => choosePlan('gate')} onCall={() => setDialog({ type: 'call', name: 'Tara' })} onClose={close} />}

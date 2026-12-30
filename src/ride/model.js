@@ -90,6 +90,12 @@ export function organizerCopy(r) {
   };
 }
 
+/** Read out once when Mira is picked up, since nothing else on the page takes focus then. */
+export function pickupNews(r) {
+  if (!r.pickedUp) return '';
+  return `Tara picked up Mira at ${r.plan.place} at ${clock(r.pickupMinute)}. They should reach Fen Station about ${clock(r.pickupMinute + r.lunchMinutes)}.`;
+}
+
 export function riderCopy(r) {
   const { place } = r.plan;
   if (r.pickedUp) {
