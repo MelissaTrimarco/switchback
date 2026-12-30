@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { clock, GROUP_SIZE, rideAt } from './ride/model';
-import { useHash } from './ride/hooks';
+import { useHash, useTextZoom } from './ride/hooks';
 import PrototypeBar from './ride/PrototypeBar';
 import { CallDialog, MessageDialog, MeetingPointDialog } from './ride/dialogs';
 import { Directions, Driver, Organizer, Rider } from './ride/views';
@@ -13,6 +13,7 @@ const VIEWS = {
 };
 
 export default function App() {
+  useTextZoom();
   const hash = useHash();
   const path = Object.hasOwn(VIEWS, hash) ? hash : 'organizer';
   const { title, View } = VIEWS[path];
